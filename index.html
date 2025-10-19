@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ขอเป็นแฟนได้มั้ย 💖</title>
+  <style>
+    body {
+      font-family: "Prompt", sans-serif;
+      text-align: center;
+      background-color: #ffe6eb;
+      transition: background 1s;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      margin-top: 40px;
+    }
+
+    #image {
+      width: 250px;
+      height: auto;
+      border-radius: 15px;
+      margin: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: all 0.5s ease;
+    }
+
+    .btn {
+      font-size: 18px;
+      padding: 10px 25px;
+      margin: 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #ccc;
+      position: absolute;
+    }
+
+    .heart {
+      position: fixed;
+      color: #ff4d6d;
+      font-size: 24px;
+      animation: floatUp 3s ease-in infinite;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-800px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1 id="text">เป็นแฟนกันนะ 💕</h1>
+  <img id="image" src="https://i.pinimg.com/564x/4b/f4/3e/4bf43e70b85e56404ea08c9f5a74e2d2.jpg" alt="cute">
+  <br>
+  <button id="yesBtn" class="btn">ตกลง ❤️</button>
+  <button id="noBtn" class="btn">ไม่ 😜</button>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const text = document.getElementById("text");
+    const img = document.getElementById("image");
+
+    // ตำแหน่งปุ่มไม่
+    noBtn.style.left = "50%";
+    noBtn.style.top = "60%";
+
+    // ให้ปุ่ม "ไม่" หนีเมาส์
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    });
+
+    // เมื่อกดปุ่มตกลง
+    yesBtn.addEventListener("click", () => {
+      text.innerHTML = "เย้~ รักนะ 💖";
+      document.body.style.backgroundColor = "#ffccd5";
+      img.src = "https://i.pinimg.com/564x/7a/4d/86/7a4d86fcbad3d41b9f96935dc7a0d6f8.jpg";
+
+      // ซ่อนปุ่ม
+      yesBtn.style.display = "none";
+      noBtn.style.display = "none";
+
+      // แสดงหัวใจลอย
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = Math.random() * window.innerHeight + "px";
+        heart.style.fontSize = Math.random() * 20 + 20 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 3000);
+      }
+    });
+  </script>
+</body>
+</html>
